@@ -243,7 +243,7 @@ export default function RootLayout() {
         const code = qp.get("code");
         if (code) {
           await supabase.auth.exchangeCodeForSession(code);
-          router.push("/reset-password");
+          router.replace("/reset-password");
           return;
         }
         // Implicit flow fallback: #access_token=XXX in fragment
@@ -254,7 +254,7 @@ export default function RootLayout() {
         const type = params.get("type");
         if (type === "recovery" && accessToken && refreshToken) {
           await supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
-          router.push("/reset-password");
+         router.replace("/reset-password");
         }
       } catch {}
     };
