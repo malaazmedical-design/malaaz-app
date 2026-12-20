@@ -337,12 +337,12 @@ export function ProviderProvider({ children }: { children: ReactNode }) {
     return msg;
   };
 
-  const resetPassword = async (email: string) => {
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${SITE_URL}/provider.html`,
-    });
-    if (error) throw new Error(error.message);
-  };
+ const resetPassword = async (email: string) => {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: "malaaz-provider://reset-password",
+  });
+  if (error) throw new Error(error.message);
+};
 
   const logout = async () => {
     await unregisterPushToken();
