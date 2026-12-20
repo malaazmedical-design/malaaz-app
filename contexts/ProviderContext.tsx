@@ -345,14 +345,26 @@ export function ProviderProvider({ children }: { children: ReactNode }) {
 };
 
   const logout = async () => {
+  // فشل إلغاء تسجيل الإشعارات لا يمنع تسجيل الخروج
+  try {
     await unregisterPushToken();
-    await supabase.auth.signOut();
-    setProvider(null);
-    setBookings([]);
-    setMyServices([]);
-    setOffers([]);
-    setIncomingOffer(null);
-  };
+  } catch (e) {
+    console.warn("Failed to unregister push token:", e);
+  }
+
+  // التأكد من نجاح تسجيل الخروج من Supabase
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  setProvider(null);
+  setBookings([]);
+  setMyServices([]);
+  setOffers([]);
+  setIncomingOffer(null);
+};
 
   // ─── تحميل البيانات ───────────────────────────────────────────────────────
   const refreshAll = useCallback(async () => {
