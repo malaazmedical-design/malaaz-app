@@ -627,7 +627,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       const [provRes, reviewsRes, subsRes, areasRes, provSvcRes, pinsRes] = await Promise.all([
         supabase
-          .from("providers")
+          .from("public_providers")
           .select("*")
           .eq("status", "active")
           .order("created_at", { ascending: false }),
